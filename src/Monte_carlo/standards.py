@@ -1,6 +1,7 @@
 import numpy as np
+from .kinds import RandomInput
 
-class Normal:
+class Normal(RandomInput):
     def __init__(self,mean:float,std:float) -> None:
         """Initialize the normal distribution with its parameters""" 
         self.mean = mean 
@@ -15,7 +16,7 @@ class Normal:
 
 
 
-class Uniform:
+class Uniform(RandomInput):
     def __init__(self,low:float,high:float) -> None:
         """Initialize the uniform distribution with its parameters""" 
         self.low=low 
@@ -25,7 +26,7 @@ class Uniform:
         """Draw one sample from the uniform distribution."""
         return rng.uniform(self.low, self.high)
 
-class Poisson :
+class Poisson(RandomInput) :
     def __init__(self,lam:float) -> None:
         """Initialize the Poisson distribution with its parameters""" 
         self.lam=lam
